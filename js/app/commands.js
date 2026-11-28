@@ -1,0 +1,87 @@
+// 애플리케이션 계층: 사용자 의도 하나 = 메서드 하나. 도메인 서비스 호출 + 실행 취소 등록 + 알림을 묶는다.
+// UI와 입력 도구는 이 클래스만 알면 된다 (ISP: 화면은 도메인 서비스 세부를 모름).
+import { formatGold } from '../core/util.js';
+
+export class Commands {
+  constructor({ services, registry, routes, undo, notify, view }) {
+    Object.assign(this, { s: services, registry, routes, undo, notify, view });
+  }
+
+  // 선로망이 바뀐 뒤 선택 중인 노선을 새 노선 객체로 바꿔 끼운다
+  refreshSelection() {
+    const sel = this.view.selection;
+    if (sel && sel.kind === 'route') {
+      const r = this.routes.routeById(sel.ref.id);
+      this.view.select(r ? { kind: 'route', ref: r } : null);
+    }
+  }
+
+  build(type, tile) {
+    const r = this.s.build.build(type, tile);
+    if (!r.ok) { this.notify(r.reason, 'bad'); return null; }
+    const b = r.building;
+    this.undo.push(`${b.name} 건설`, () => this.registry.all().includes(b) && this.s.build.demolish(b));
+    this.notify(r.warn || `${b.name} 건설 (−${b.def.cost}G)`, r.warn ? 'warn' : 'good');
+    return b;
+  }
+
+  layTrack(path, cost) {
+    const r = this.s.track.lay(path, cost);
+    if (!r.ok) { this.notify(r.reason, 'bad'); return; }
+    this.undo.push('선로 깔기', () => { this.s.track.undoLay(r.added); this.refreshSelection(); return true; });
+    const route = path.map(t => t.route).find(r => r && r.connected);
+    if (route && !this.view.selection) this.view.select({ kind: 'route', ref: route });
+    this.refreshSelection();
+    this.notify(route ? `선로 깔기 (−${cost}G) · ${route.kindLabel} 노선` : `선로 깔기 (−${cost}G) · 마을과 이어야 열차가 다녀요`, route ? 'good' : 'warn');
+  }
+
+  removeTrack(tiles) {
+    if (!tiles.length) return;
+    const refund = this.s.track.remove(tiles);
+    this.undo.clear();
+    this.refreshSelection();
+    this.notify(`선로 ${tiles.length}칸 철거 · +${formatGold(refund)}G 환불`, 'good');
+  }
+
+  addTrain(route) {
+    const r = this.s.train.add(route);
+    if (!r.ok) { this.notify(r.reason, 'bad'); return; }
+    this.undo.push('열차 배치', () => route.trains.includes(r.train) && this.s.train.removeLast(route) > 0);
+    this.notify(`열차 배치 (−${formatGold(r.cost)}G)`, 'good');
+  }
+
+  removeTrain(route) {
+    const refund = this.s.train.removeLast(route);
+    if (refund) this.notify(`열차 회수 · +${formatGold(refund)}G`, 'good');
+  }
+
+  demolish(b) {
+    if (!b.removable) { this.notify('마을은 철거할 수 없어요', 'bad'); return; }
+    this.s.build.demolish(b);
+    if (this.view.isSelected(b)) this.view.select(null);
+    this.notify(`${b.name} 철거 · +${b.refund}G 환불`, 'good');
+  }
+
+  upgrade(b) {
+    const cost = b.upgradeCost();
+    if (!this.s.build.upgrade(b)) { this.notify(`골드가 부족해요 (${formatGold(cost)}G)`, 'bad'); return; }
+    this.notify(`${b.name} 레벨 ${b.level + 1}`, 'good');
+  }
+
+  unlock(T) {
+    const r = this.s.territory.unlock(T);
+    if (!r.ok) { this.notify(r.reason, 'bad'); return; }
+    this.notify(`${T.name} 영토 해금! (−${formatGold(r.cost)}G)`, 'good');
+  }
+
+  flip(route) {
+    if (this.s.route.flip(route)) this.notify('갈림길에서 반대쪽부터 돌아요', 'info');
+  }
+
+  setMode(route, cargo, mode) { this.s.route.setMode(route, cargo, mode); }
+
+  undoLast() {
+    const label = this.undo.undo();
+    this.notify(label ? `실행 취소: ${label}` : '되돌릴 작업이 없어요', label ? 'info' : 'bad');
+  }
+}

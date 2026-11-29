@@ -1,0 +1,96 @@
+/* ===== v6.0 심플 UI: 그라데이션·두꺼운 테두리·그림자 없이, 화면을 적게 가리게 (PC) ===== */
+#infobar,#daybar,#goal,#speedbar,#sidepanel,#infodock,#ctxmenu,.modal-card,.cursor-tip,#toasts>*{box-shadow:none;text-shadow:none}
+#infobar{top:8px;left:8px;padding:3px 8px;gap:10px;align-items:center;background:var(--pn);border:1px solid var(--pl);border-radius:8px}
+.ib-money{display:flex;align-items:baseline;gap:2px}
+.ib-money b{font-size:19px;min-width:0}
+.ib-money span{display:inline;font-size:12px;opacity:.7}
+.ib-stats{gap:10px}
+.ib-stats>span,.ib-points{flex-direction:row;align-items:baseline;gap:4px;background:none;border:none;padding:0;min-width:0}
+.ib-stats small{font-size:11.5px;opacity:.6}
+.ib-stats b{font-size:14.5px}
+.ib-points{cursor:pointer;border-radius:6px;padding:1px 5px}
+.ib-points.ready{box-shadow:none!important;animation:none!important;background:rgba(214,178,94,.22)!important}
+#daybar,#daybar.night{background:var(--pn);color:var(--cream);border:1px solid var(--pl);border-radius:8px;flex-wrap:wrap;width:max-content;min-width:0;max-width:none;position:fixed}
+#daybar .db-era{font:13.5px 'Jua';color:var(--gold)}
+#daybar .db-day{opacity:.75}
+#daybar .db-bar{flex-basis:100%;width:auto;min-width:0;height:2px;margin:0;background:rgba(234,223,198,.12);border:none;border-radius:0}
+#daybar .db-bar i{border-radius:0}
+#goal{top:54px;right:8px;max-width:320px;padding:5px 10px;gap:3px 8px;background:var(--pn);color:var(--cream);border:1px solid var(--pl);border-radius:8px;animation:none}
+#goal .step{background:none;color:var(--gold);padding:0;font-size:12.5px}
+#goal b{font-size:13.5px}
+#goal small{font-size:12px;opacity:.7}
+.gb-items{font-size:12px;gap:2px 8px}
+#speedbar{left:8px;bottom:8px;padding:3px;gap:2px;background:var(--pn);border:1px solid var(--pl);border-radius:8px}
+#speedbar button{min-width:34px;height:28px;border:none;border-radius:6px;background:none;font-size:14px}
+#speedbar button.on{background:var(--gold)}
+#dock{bottom:8px;gap:2px;padding:3px;background:var(--pn);border:1px solid var(--pl);border-radius:8px}
+.dock-btn{width:auto;min-width:0;height:34px;padding:0;margin:0;position:relative;display:block;background:none;border:none}
+.dock-btn.small kbd{display:none}
+.dock-btn b{display:none}
+.dock-btn kbd{position:absolute;right:1px;top:1px!important;bottom:auto;left:auto;font-size:9px!important;padding:0 2px;opacity:.55;background:none;border:none;transform:none}
+.dock-ring,.dock-btn.on .dock-ring,.dock-btn.small .dock-ring{border-radius:6px;border:none!important;box-shadow:none;transform:none;background:none!important}
+.dock-btn.on .dock-ring{background:var(--gold)!important}
+.dock-ring svg{width:19px!important;height:19px!important}
+.dock-badge{top:-4px;right:-4px}
+#tab-hint{display:none}
+#dock{width:max-content;align-items:center}
+.dock-btn.small{align-self:center;margin:0;transform:none;opacity:1}
+.dock-ring{margin:0!important}
+.dock-ring .ico{width:19px!important;height:19px!important}
+#infodock{top:46px;right:8px;bottom:48px;width:330px;background:var(--pn);border:1px solid var(--pl);border-radius:8px}
+#ctxmenu{border-radius:8px}
+.modal-card{border-width:1px;border-radius:10px}
+/* v6.0 수첩도 심플하게: 기울기·가죽 표지·세로 책갈피 없이 오른쪽 얇은 패널 */
+#sidepanel{left:auto;right:8px;top:8px;bottom:8px!important;width:330px;height:auto!important;background:var(--pn);border:1px solid var(--pl);border-radius:8px;transform:translateX(calc(100% + 20px))}
+#sidepanel.open{transform:none}
+.nb-cover{position:static;height:100%!important;background:none;border:none;padding:0;display:flex;flex-direction:column;box-shadow:none;border-radius:0;transform:none}
+.nb-cover::before,.nb-cover::after,.nb-page::before,.nb-page::after{display:none!important}
+.nb-strap{display:none}
+.nb-page{position:static;flex:1;min-height:0;display:flex;flex-direction:column;background:none;border:none;box-shadow:none;margin:0;border-radius:0;inset:auto}
+.nb-head{padding:8px 12px 4px}
+.nb-title{font:15px 'Jua';color:var(--gold)}
+#ph-clock{font-size:12px;opacity:.7}
+.nb-tabs{position:static;flex-direction:row;gap:2px;padding:6px 8px 0}
+.nb-tabs button{width:auto!important;flex:1;margin:0!important;padding:4px 0;font:13px 'Jua';border:none;border-radius:6px;box-shadow:none;background:rgba(234,223,198,.08)!important;color:var(--cream);filter:none!important}
+.nb-tabs button.on{background:var(--gold)!important;color:var(--ink)}
+#sidepanel .sp-body{padding:8px 12px;color:var(--cream)}
+#sidepanel .sp-title{color:var(--gold)}
+#sidepanel .sp-title small{color:var(--cream)}
+#sidepanel .route-row,#sidepanel .btn{background:rgba(234,223,198,.07);color:var(--cream);border:1px solid var(--pl)}
+#sidepanel kbd{color:var(--cream)!important;border-color:var(--pl)!important;background:none!important}
+.nb-close{color:var(--cream);opacity:.6;font-size:12px}
+#sidepanel .sp-proj li,#sidepanel .sp-check li{background:rgba(234,223,198,.07);color:var(--cream);border:1px solid var(--pl);box-shadow:none}
+.sp-hint{background:rgba(214,178,94,.14)}
+/* v6.0b 여백: 심플하되 숨 쉴 틈 (가장자리 12px, 패널 안쪽 8~12px) */
+#infobar{top:12px;left:12px;padding:7px 14px;gap:16px}
+.ib-stats{gap:16px}
+.ib-stats small{font-size:12px}
+.ib-stats b{font-size:15px}
+.ib-money b{font-size:21px}
+#daybar,#daybar.night{top:12px;right:12px;padding:7px 14px 8px;gap:10px}
+#daybar .db-era{font-size:14.5px}
+#daybar .db-day{font-size:12.5px}
+#daybar .db-bar{margin-top:5px}
+#goal{top:66px;right:12px;max-width:340px;padding:9px 14px;gap:5px 10px}
+#goal b{font-size:14.5px}
+#goal small{font-size:12.5px;line-height:1.45}
+.gb-items{font-size:12.5px;gap:3px 12px}
+#speedbar{left:12px;bottom:12px;padding:5px;gap:3px}
+#speedbar button{min-width:38px;height:32px}
+#dock{bottom:12px;padding:5px;gap:4px}
+.dock-ring,.dock-btn.on .dock-ring,.dock-btn.small .dock-ring{width:42px;height:38px}
+.dock-btn{height:38px}
+#infodock{top:66px;right:12px;bottom:60px;padding:14px 16px}
+#sidepanel{top:12px;right:12px;bottom:12px!important;width:340px}
+.nb-head{padding:12px 16px 8px}
+.nb-tabs{padding:10px 12px 0;gap:4px}
+.nb-tabs button{padding:6px 0}
+#sidepanel .sp-body{padding:12px 16px}
+/* v6.0c UX: 정보 창이 열리면 프로젝트 배너는 비켜 줌 · 수첩은 내용만큼 · 접는 목록 */
+body:has(#infodock.open) #goal{opacity:0;pointer-events:none}
+#sidepanel{bottom:auto!important;max-height:calc(100vh - 24px)}
+#infodock{bottom:auto;max-height:calc(100vh - 140px)}
+#sidepanel .sp-body{min-height:120px}
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;font-size:13px;opacity:.75;padding:4px 0}
+details.more summary:hover{opacity:1}
